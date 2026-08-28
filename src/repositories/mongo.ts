@@ -47,6 +47,21 @@ class MongoConnection {
   private db: Db | null = null;
   private connectAttempted = false;
   private connectError: string | null = null;
+  private autoCloseTimer: NodeJS.Timeout | null = null;
+
+  private scheduleAutoClose(): void {
+    if (process.env.NODE_ENV !== 'test') {
+      return;
+    }
+
+    if (this.autoCloseTimer) {
+      clearTimeout(this.autoCloseTimer);
+    }
+
+    this.autoCloseTimer = setTimeout(() => {
+      void this.close().catch(() => undefined);
+    }, 250);
+  }
 
   private getResolvedConfig() {
     return {
@@ -114,6 +129,7 @@ class MongoConnection {
       throw new Error('MONGODB_COLLECTION_NAME is not configured. Set it in your environment or .env file.');
     }
 
+    this.scheduleAutoClose();
     return db.collection(resolvedCollectionName);
   }
 
@@ -141,6 +157,11 @@ class MongoConnection {
   }
 
   async close(): Promise<void> {
+    if (this.autoCloseTimer) {
+      clearTimeout(this.autoCloseTimer);
+      this.autoCloseTimer = null;
+    }
+
     if (this.client) {
       await this.client.close();
       this.client = null;

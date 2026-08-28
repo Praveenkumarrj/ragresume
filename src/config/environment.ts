@@ -3,7 +3,7 @@ import * as dotenv from 'dotenv';
 
 dotenv.config({
   path: path.resolve(process.cwd(), '.env'),
-  override: true,
+override: false,
 });
 
 const getEnv = (key: string, fallback = ''): string => String(process.env[key] ?? fallback).trim();

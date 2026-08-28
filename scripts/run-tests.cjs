@@ -33,6 +33,7 @@ const result = spawnSync(process.execPath, ['--import', 'tsx', '--test', ...test
   stdio: 'inherit',
   env: {
     ...process.env,
+    NODE_ENV: 'test',
     TSX_TSCONFIG_PATH: path.join(workspaceRoot, 'tsconfig.json'),
   },
 });

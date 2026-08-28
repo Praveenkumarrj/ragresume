@@ -1,8 +1,8 @@
-import * as multer from 'multer';
-import { FileFilterCallback } from 'multer';
-import { Request } from 'express';
+import type { FileFilterCallback } from 'multer';
+import type { Request } from 'express';
 import { env } from '../../config/environment';
 
+const multer = require('multer');
 const storage = multer.memoryStorage();
 
 const fileFilter = (_req: Request, file: Express.Multer.File, cb: FileFilterCallback): void => {

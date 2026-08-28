@@ -30,7 +30,7 @@ export function extractCandidateMetadata(candidate: Partial<BackendCandidate>) {
   const text = [candidate.summary, candidate.content, candidate.snippet].filter((value): value is string => typeof value === 'string' && value.trim().length > 0).join(' ');
   const emailMatch = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
   const phoneMatch = text.match(/(?:\+?\d[\d\s().-]{7,}\d)/);
-  const locationMatch = text.match(/(?:Chennai|Tamil Nadu|Remote|Hyderabad|Bengaluru|Bangalore|Pune|Mumbai|Delhi|Kolkata|Noida|Gurgaon|USA|India|US)/i);
+  const locationMatch = text.match(/(?:Chennai,\s*Tamil\s*Nadu|Chennai|Tamil\s*Nadu|Remote|Hyderabad|Bengaluru|Bangalore|Pune|Mumbai|Delhi|Kolkata|Noida|Gurgaon|USA|India|US)/i);
 
   const skillCandidates = [
     ...(Array.isArray(candidate.skills) ? candidate.skills : []),

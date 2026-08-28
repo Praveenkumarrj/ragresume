@@ -1,5 +1,6 @@
-import * as express from 'express';
-import { Express, Request, Response, NextFunction } from 'express';
+import type { Express, Request, Response, NextFunction } from 'express';
+
+const express = require('express');
 import { env } from './config/environment';
 import { requestIdMiddleware } from './middleware/requestContext';
 import { errorHandler } from './middleware/errorHandler';
